@@ -10,6 +10,10 @@ HearthShelf is configured via environment variables passed to the Docker contain
 | `PUBLIC_URL` | Recommended | Your public-facing hostname. Used for OIDC redirect rewriting so that Location headers from ABS point to your public URL instead of the internal ABS address. Example: `https://books.mydomain.com`. |
 | `HS_ABS_DB_PATH` | Optional | Path (inside the container) to AudiobookShelf's `absdatabase.sqlite`, read **read-only** for the [community leaderboard](#community-leaderboard). Default `/config/absdatabase.sqlite`. On All-in-One it just works; on Slim you mount ABS's config dir read-only. Leave the file unavailable and the leaderboard simply hides. |
 | `COMMUNITY_DEFAULT_SHARE` | Optional | Default leaderboard visibility for users who haven't chosen for themselves: `on` (opt-out, the default) or `off` (opt-in). Seeds the initial value only — admins change it later under **Config > Community**, and it never overrides a user's own choice. |
+| `HS_PARTS_MIN_FRAMES` | Optional | How long a single-file `.m4b`/`.m4a` book must be before HearthShelf serves it to phones and cars as [ready-made parts](#very-long-audiobooks). Counted in audio frames (about 47 per second). Default `4500000`, which is about 26.7 hours. |
+| `HS_PARTS_TARGET_SECONDS` | Optional | Roughly how long each part is, in seconds. Parts are cut at chapter starts where possible and never run past one and a half times this length. Default `14400` (4 hours). |
+| `HS_PARTS_CACHE_MB` | Optional | Most disk space, in MB, that ready-made parts may use in the HearthShelf data folder. The least recently played parts are removed first. Default `20480` (20 GB). |
+| `HS_PARTS_JOBS` | Optional | How many parts can be prepared at the same time. Each job reads the whole book index, which uses a few hundred MB of memory for the longest books. Default `2`. |
 
 ## `.env` File
 
@@ -65,6 +69,15 @@ Each listener controls their own visibility with the **"Share my reading list"**
 - **Off — opt-in**: listeners are hidden unless they turn sharing on.
 
 Changing the default is retroactive for people who never made a choice, but never overrides a listener who set their own preference. Guests and inactive ABS accounts are never shown.
+
+## Very long audiobooks
+
+Some phones and car players run out of memory opening a single audio file that is dozens of hours long, because they load the whole index of the file at once. For a book like that (one `.m4b`, `.m4a` or `.mp4` file longer than about 26 hours), HearthShelf quietly serves it to the app and web player as a few parts of about four hours each, split at chapter starts. You do not need to split your files, and nothing in your library is changed.
+
+- Parts are copied from your file as they are, never re-encoded, so they sound exactly the same.
+- A part is prepared the first time someone plays it, which can take a little while on slower storage. The next part is prepared in the background while the current one plays.
+- Parts are kept in a `parts-cache` folder inside the HearthShelf data folder, up to `HS_PARTS_CACHE_MB`. They are not included in backups, since they can always be made again.
+- Both images include `ffmpeg`, which does the copying.
 
 ## Proxy Routes
 
