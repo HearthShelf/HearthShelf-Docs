@@ -17,6 +17,6 @@
     "vitepress-plugin-mermaid": "^2.0.17"
   },
   "dependencies": {
-    "@clerk/vue": "^2.5.9"
+    "@clerk/vue": "^2.5.10"
   }
 }
