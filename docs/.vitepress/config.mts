@@ -55,6 +55,7 @@ const SECTIONS: (DefaultTheme.SidebarItem & { base: string })[] = [
       { text: 'Install', link: '/mobile/install' },
       { text: 'Android Auto', link: '/mobile/android-auto' },
       { text: 'CarPlay', link: '/mobile/carplay' },
+      { text: 'Server Admin', link: '/mobile/server-admin' },
     ],
   },
 ]
