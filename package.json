@@ -12,11 +12,11 @@
   },
   "devDependencies": {
     "mermaid": "^11.17.2",
-    "prettier": "^3.9.9",
+    "prettier": "^3.10.3",
     "vitepress": "^1.6.4",
     "vitepress-plugin-mermaid": "^2.0.17"
   },
   "dependencies": {
-    "@clerk/vue": "^2.5.10"
+    "@clerk/vue": "^2.5.37"
   }
 }
